@@ -50,3 +50,8 @@ Open the browser console (F12) after a failed send. The line starting "Enquiry s
 ## Notes
 - Free services have monthly limits. For high volume, consider a paid plan or a small server function with Resend (this needs a secret API key kept on a server, which a static site cannot hold).
 - The form includes a hidden spam trap, a 30-second wait between sends and a 15-second timeout.
+
+## Publishing checklist
+- Upload EVERYTHING in the zip, keeping the folder structure: all `.html` files, `style.css`, `script.js`, `email-config.js`, and the `fonts` and `assets` folders. Logos are now built into `style.css`, so they show even if `assets` is missing, but upload it anyway.
+- Put your licensed Nobel Regular and Nexa Light font files in the `fonts` folder.
+- If the form shows the red error with an "Send by email instead" link, FormSubmit has not been activated yet. Follow Part A above.

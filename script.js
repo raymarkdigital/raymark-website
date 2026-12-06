@@ -47,7 +47,7 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){
   }
   var t=btn.textContent;btn.disabled=true;btn.textContent='Sending...';say('');
   req.then(function(){last=Date.now();f.reset();say('Thank you! Your enquiry has been sent. We will reply soon.')})
-  .catch(function(err){console.error('Enquiry send failed:',err);say('Sorry, your message could not be sent. Please try again, or email contact.raymarkdigital@gmail.com or call +91 8331-888-772.',true)})
+  .catch(function(err){console.error('Enquiry send failed:',err);say('Sorry, your message could not be sent. Please try again, or email contact.raymarkdigital@gmail.com or call +91 8331-888-772.',true);var a=document.createElement('a');a.href='mailto:'+toEmail+'?subject='+encodeURIComponent('Enquiry: '+v('subject'))+'&body='+encodeURIComponent('Name: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+v('phone')+'\nCompany: '+v('company')+'\nService: '+v('service')+'\n\n'+v('message'));a.textContent=' Send by email instead.';a.style.textDecoration='underline';m.appendChild(a)})
   .then(function(){clearTimeout(to);btn.disabled=false;btn.textContent=t});
  });
 });
@@ -79,7 +79,7 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){
 (function(){
  var rmm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  var LAB=['SEO','Ads','Leads','Reach','ROI','Clicks','AI Search'];
- document.querySelectorAll('.hl,.ph').forEach(function(host){
+ document.querySelectorAll('.ph').forEach(function(host){
   var dark=host.classList.contains('ph'),cv=document.createElement('canvas');
   cv.className='ai-net';cv.setAttribute('aria-hidden','true');host.insertBefore(cv,host.firstChild);
   var cx=cv.getContext('2d');if(!cx)return;
