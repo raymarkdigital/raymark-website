@@ -258,3 +258,29 @@ a.card[href="ai-search-optimization.html"] .ic svg{animation:twinkle 2.4s ease-i
 
 /* Homepage trust-section statistic descriptions */
 .sp.dk .stat small{display:block;margin-top:7px;color:var(--muted,#687875);font-size:.82rem;line-height:1.5;font-weight:400}
+
+/* Social media links — retain Raymark's existing brand palette */
+.social-follow{margin-top:20px}
+.social-follow h3{margin:0 0 12px;color:inherit;font-size:1rem;font-weight:700}
+.social-links{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.social-icon{width:39px;height:39px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(227,184,117,.48);border-radius:50%;color:#e3b875;text-decoration:none;transition:transform .22s ease,background .22s ease,border-color .22s ease,color .22s ease}
+.social-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-icon:hover,.social-icon:focus-visible{transform:translateY(-3px);background:rgba(227,184,117,.12);border-color:#e3b875;color:#fff;outline:none}
+.social-icon:focus-visible,.floating-whatsapp:focus-visible{outline:3px solid #e3b875;outline-offset:4px}
+.social-contact-section{padding:clamp(42px,6vw,72px) 0;background:#f7f9f8;text-align:center}
+.social-contact-section h2{color:#0a2423;margin:0 0 10px}
+.social-contact-section p{color:#50615e;margin:0 0 22px}
+.social-contact-section .social-links{justify-content:center}
+.social-contact-section .social-icon{width:48px;height:48px;color:#0a2423;border-color:rgba(10,36,35,.25)}
+.social-contact-section .social-icon svg{width:22px;height:22px}
+.social-contact-section .social-icon:hover,.social-contact-section .social-icon:focus-visible{background:#0a2423;color:#e3b875;border-color:#0a2423}
+.floating-whatsapp{position:fixed;right:clamp(16px,3vw,28px);bottom:clamp(18px,3vw,28px);z-index:9999;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.22);text-decoration:none;animation:wa-soft-pulse 3s ease-in-out infinite;transition:transform .2s ease,box-shadow .2s ease}
+.floating-whatsapp svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.floating-whatsapp:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 9px 26px rgba(0,0,0,.28)}
+@keyframes wa-soft-pulse{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,.22),0 0 0 0 rgba(37,211,102,.22)}50%{box-shadow:0 6px 22px rgba(0,0,0,.22),0 0 0 8px rgba(37,211,102,0)}}
+@media(max-width:600px){.floating-whatsapp{width:51px;height:51px;right:16px;bottom:18px}.floating-whatsapp svg{width:26px;height:26px}.social-icon{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.social-icon,.floating-whatsapp{transition:none;animation:none}}
+
+/* Recognisable platform marks in their native brand colours */
+.social-instagram{color:#E4405F}.social-linkedin{color:#0A66C2}.social-whatsapp{color:#25D366}
+.social-contact-section .social-x{color:#0a2423}
