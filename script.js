@@ -33,11 +33,11 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){
   var when=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true})+' IST';
   var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},15000),req;
   if(useEJ){
-   var params={customer_name:v('name'),customer_email:v('email'),phone:v('phone'),company:v('company'),service:v('service'),subject:v('subject'),message:v('message'),submitted_at:when,page_url:location.href};
+   var params={customer_name:v('name'),customer_email:v('email'),phone:v('phone'),company:v('company'),service:v('service'),subject:'New website enquiry - '+v('name'),message:v('message'),submitted_at:when,page_url:location.href};
    req=fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({service_id:c.serviceId,template_id:c.templateId,user_id:c.publicKey,template_params:params})})
    .then(function(r){return r.text().then(function(tx){if(r.status===200&&tx.trim()==='OK')return;throw new Error('EmailJS '+r.status+': '+tx)})});
   }else{
-   var body={'Customer Name':v('name'),'email':v('email'),'Phone Number':v('phone'),'Company':v('company'),'Service':v('service'),'Subject':v('subject'),'Message':v('message'),'Submission Date and Time':when,'Page':location.href,'_subject':'New enquiry: '+v('subject')+' ('+v('name')+')','_template':'table','_captcha':'false'};
+   var body={'Customer Name':v('name'),'email':v('email'),'_replyto':v('email'),'Phone Number':v('phone'),'Company':v('company'),'Service':v('service'),'Message':v('message'),'Submission Date and Time':when,'Page':location.href,'_subject':'New website enquiry: '+v('name'),'_template':'table','_captcha':'false'};
    req=fetch('https://formsubmit.co/ajax/'+toEmail,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:ctl.signal,body:JSON.stringify(body)})
    .then(function(r){return r.json().catch(function(){return {}}).then(function(j){
     var msg=String(j.message||'');
@@ -47,7 +47,7 @@ document.querySelectorAll('form[data-lead]').forEach(function(f){
   }
   var t=btn.textContent;btn.disabled=true;btn.textContent='Sending...';say('');
   req.then(function(){last=Date.now();f.reset();say('Thank you! Your enquiry has been sent. We will reply soon.')})
-  .catch(function(err){console.error('Enquiry send failed:',err);say('Sorry, your message could not be sent. Please try again, or email contact.raymarkdigital@gmail.com or call +91 8331-888-772.',true);var a=document.createElement('a');a.href='mailto:'+toEmail+'?subject='+encodeURIComponent('Enquiry: '+v('subject'))+'&body='+encodeURIComponent('Name: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+v('phone')+'\nCompany: '+v('company')+'\nService: '+v('service')+'\n\n'+v('message'));a.textContent=' Send by email instead.';a.style.textDecoration='underline';m.appendChild(a)})
+  .catch(function(err){console.error('Enquiry send failed:',err);say('Sorry, your message could not be sent. Please try again, or email contact.raymarkdigital@gmail.com or call +91 8331-888-772.',true);var a=document.createElement('a');a.href='mailto:'+toEmail+'?subject='+encodeURIComponent('New website enquiry: '+v('name'))+'&body='+encodeURIComponent('Name: '+v('name')+'\nEmail: '+v('email')+'\nPhone: '+v('phone')+'\nCompany: '+v('company')+'\nService: '+v('service')+'\n\n'+v('message'));a.textContent=' Send by email instead.';a.style.textDecoration='underline';m.appendChild(a)})
   .then(function(){clearTimeout(to);btn.disabled=false;btn.textContent=t});
  });
 });
