@@ -1,27 +1,22 @@
-# Raymark Digital — contact form delivery
+# Raymark Digital contact form — native POST delivery
 
-The website is a static HTML/CSS/JavaScript site. Enquiry delivery is handled by FormSubmit and sent to **contact.raymarkdigital@gmail.com**. A static website cannot send email directly without an email delivery provider.
+The contact form now submits directly from the browser to FormSubmit using a standard HTML `POST`. It no longer uses JavaScript `fetch`, so it avoids the browser-side `Failed to fetch` failure path.
 
-## Required one-time activation
+## Upload and test
 
-FormSubmit will not deliver messages to a new recipient until the recipient confirms the address.
+1. Upload the complete ZIP contents to the website root on Hostinger, preserving the folder structure.
+2. Open `https://raymarkdigital.com/contact.html` and submit a real test enquiry.
+3. The browser will navigate to FormSubmit. On the first submission, FormSubmit may ask you to activate `contact.raymarkdigital@gmail.com`.
+4. Check that Gmail inbox, Spam and Promotions for the activation message from FormSubmit, then click **Activate Form**.
+5. Submit the form again. A successful submission redirects to `https://raymarkdigital.com/thank-you.html`.
+6. Verify that the enquiry arrives at `contact.raymarkdigital@gmail.com`.
 
-1. Upload the complete website ZIP contents to your live domain. Do not test by opening the HTML file from your computer.
-2. Submit one test enquiry on https://raymarkdigital.com/contact.html.
-3. Open **contact.raymarkdigital@gmail.com** and check Inbox, Spam and Promotions for an activation email from FormSubmit.
-4. Click **Activate Form** in that email.
-5. Submit another test enquiry. Confirm that a message titled **New website enquiry: [name]** arrives.
+## What is sent
 
-Until this activation is completed, submissions will not be delivered to the inbox. The form only displays its success message when FormSubmit confirms acceptance; failures show an error and a mailto fallback.
-
-## Enquiry details sent
-
-Customer name, business email (as reply-to), phone number, company, selected service, project details, submission date/time (IST), and the page URL.
-
-## Optional EmailJS setup
-
-You can alternatively configure EmailJS in `email-config.js` with your own Service ID, Template ID and Public Key. The EmailJS template should accept `customer_name`, `customer_email`, `phone`, `company`, `service`, `subject`, `message`, `submitted_at`, and `page_url`. Never place a private key or password in website JavaScript.
+Name, email, phone, company, selected service, project details, form page URL and a fixed subject. The email field is named `email`, allowing FormSubmit to use it as the reply-to address.
 
 ## Important
 
-After uploading, test the live form and verify receipt in the destination inbox. I cannot activate FormSubmit or verify mailbox delivery on your behalf.
+The thank-you page only means FormSubmit redirected after accepting the submission; verify actual email receipt. FormSubmit must be activated for this recipient. If the first POST shows an error page, copy its exact text.
+
+Official documentation: https://formsubmit.co/documentation
