@@ -13,7 +13,7 @@ The contact form now submits directly from the browser to FormSubmit using a sta
 
 ## What is sent
 
-Full name, mobile number, company name, selected service, project details, form page URL and a fixed subject. The form does not ask visitors for an email address.
+Full name, email, phone number, company name, selected service, project details, form page URL and a fixed subject. The email field is named `email` and is used as the reply-to address. The email field is named `email`, allowing FormSubmit to use it as the reply-to address.
 
 ## Important
 
