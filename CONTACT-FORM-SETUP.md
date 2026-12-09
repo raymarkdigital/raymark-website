@@ -13,10 +13,15 @@ The contact form now submits directly from the browser to FormSubmit using a sta
 
 ## What is sent
 
-Name, email, phone, company, selected service, project details, form page URL and a fixed subject. The email field is named `email`, allowing FormSubmit to use it as the reply-to address.
+Full name, mobile number, company name, selected service, project details, form page URL and a fixed subject. The form does not ask visitors for an email address.
 
 ## Important
 
 The thank-you page only means FormSubmit redirected after accepting the submission; verify actual email receipt. FormSubmit must be activated for this recipient. If the first POST shows an error page, copy its exact text.
 
 Official documentation: https://formsubmit.co/documentation
+
+
+## Careers page update
+
+The former Blog page has been replaced with `career.html`. Main navigation and the Company footer column now link to Careers. The Careers page invites applicants to email their resume or portfolio to contact.raymarkdigital@gmail.com.
